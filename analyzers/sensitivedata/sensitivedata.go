@@ -1,5 +1,5 @@
-// Package sensetivedata проверяет, содержит ли slog-сообщение потенциально чувствительные данные.
-package sensetivedata
+// Package sensitivedata проверяет, содержит ли slog-сообщение потенциально чувствительные данные.
+package sensitivedata
 
 import (
 	"go/ast"
@@ -19,7 +19,7 @@ var sensitiveMarkerRe = regexp.MustCompile(`(?i)\b(password|api[_-]?key|token|se
 
 var Analyzer = &analysis.Analyzer{
 	// Имя анализатора, под которым он отображается в инструментах.
-	Name: "sensetivedata",
+	Name: "sensitivedata",
 	// Короткое описание назначения анализатора.
 	Doc: "checks that slog message does not contain potential sensitive data",
 	// Required pass: даёт быстрый обход AST через inspector.
