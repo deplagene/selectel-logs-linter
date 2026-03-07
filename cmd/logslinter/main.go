@@ -1,10 +1,14 @@
 package main
 
 import (
+	"github.com/deplagene/selectel-logs-linter/analyzers/english"
 	"github.com/deplagene/selectel-logs-linter/analyzers/firstletter"
-	"golang.org/x/tools/go/analysis/singlechecker"
+	"golang.org/x/tools/go/analysis/multichecker"
 )
 
 func main() {
-	singlechecker.Main(firstletter.Analyzer)
+	multichecker.Main(
+		firstletter.Analyzer,
+		english.Analyzer,
+	)
 }
