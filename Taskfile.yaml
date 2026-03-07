@@ -104,7 +104,44 @@ tasks:
         for mod in {{.MODULES}}; do
           if [ -d "$mod" ]; then
             echo "🔍 Линтим $mod module"
-            {{.GOLANGCI_LINT}} run $mod/... --config=.golangci.yaml || ERR=1
+            {{.GOLANGCI_LINT}} run $mod/... --config=.golangci.yml || ERR=1
           fi
         done
         exit $ERR
+
+  test:
+    desc: 'Запускает go test для всех пакетов'
+    summary: |
+      Запускает unit-тесты для всех пакетов проекта через go test ./....
+      Подходит для быстрой проверки перед коммитом и перед запуском линтеров.
+    cmds:
+      - |
+        set -e
+        echo "🧪 Запускаем go test ..."
+        go test ./...
+
+  build-custom-gcl:
+    desc: 'Собирает custom-gcl с module plugin'
+    summary: |
+      Собирает кастомный бинарь golangci-lint с подключенным модульным плагином
+      из файла .custom-gcl.yml.
+    deps: [install-golangci-lint]
+    vars:
+      GOLANGCI_LINT: '{{.GOLANGCI_LINT}}'
+    cmds:
+      - |
+        set -e
+        echo "🧩 Собираем custom-gcl ..."
+        {{.GOLANGCI_LINT}} custom -v
+
+  lint-custom:
+    desc: 'Запускает custom-gcl с module plugin'
+    summary: |
+      Запускает кастомный golangci-lint (custom-gcl), собранный через module plugin.
+      Использует конфигурацию .golangci.custom.yml.
+    deps: [build-custom-gcl]
+    cmds:
+      - |
+        set -e
+        echo "🔍 Линтим через custom-gcl ..."
+        ./custom-gcl run --config=.golangci.custom.yml ./...
