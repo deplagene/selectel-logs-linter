@@ -1,0 +1,5 @@
+version: v2.10.1
+plugins:
+  - module: github.com/deplagene/selectel-logs-linter
+    import: github.com/deplagene/selectel-logs-linter/plugin
+    path: .

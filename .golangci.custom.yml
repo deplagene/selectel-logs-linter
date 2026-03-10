@@ -1,0 +1,11 @@
+version: "2"
+
+linters:
+  default: none
+  settings:
+    custom:
+      selectellogs:
+        type: module
+        description: Selectel log rules
+  enable:
+    - selectellogs
