@@ -209,6 +209,6 @@ cython_debug/
 .pypirc
 
 # lint files
-.golangci.yml
-.golangci.custom.yml
-.custom-gcl.yml
+# .golangci.yml
+# .golangci.custom.yml
+# .custom-gcl.yml
